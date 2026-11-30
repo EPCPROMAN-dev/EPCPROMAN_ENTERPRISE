@@ -17,3 +17,11 @@ export interface Message{
   unreadCount: number;
   active: boolean;
 }
+
+export const profColors = [
+    "#bfe2ff", 
+    "#bfc1ff", 
+    "#ffbfe2", 
+    "#ffddbf", 
+    "#deffbf"
+];

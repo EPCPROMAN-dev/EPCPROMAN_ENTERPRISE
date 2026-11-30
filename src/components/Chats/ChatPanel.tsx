@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useMemo } from "react";
+import React from "react";
 import {
   Box,
   Typography,
@@ -33,6 +34,9 @@ import {
   MenuSeparator,
 } from "../MUIComponents/Menubar/Menubar";
 import type { ChatUser } from "../../types/chat";
+import {profColors} from "../../types/chat";
+import ScheduleMeeting from "./conversation/SheduleMeeting";
+import NewGroup from "./conversation/CreateNewGroup";
 
 interface ChatPanelProps {
     onSelectUser: (user: ChatUser) => void;
@@ -47,7 +51,9 @@ const ChatPanel = ({
   const filterOptionElementRef = useRef<HTMLDivElement | null>(null);
   const filterOptionLeftBtnElementRef = useRef<HTMLButtonElement | null>(null);
   const filterOptionRightBtnElementRef = useRef<HTMLButtonElement | null>(null);
-
+  
+  const [openMeeting, setOpenMeeting] = useState(false);
+  const [openNewGroup, setOpenGroup] = useState(false)
   const [chatMoreOptions] = useState([
     {
       id: 1,
@@ -88,7 +94,7 @@ const ChatPanel = ({
       items: [
         {
           id: 1,
-          name: "New section",
+          name: "Add Meeting",
           icon: <LibraryAddIcon fontSize="small" />,
         },
       ],
@@ -163,7 +169,7 @@ const ChatPanel = ({
     },
     {
       id: 2,
-      category: "",
+      category: "Favorites",
       profilePic: "",
       name: "Developers",
       isGroup: true,
@@ -185,7 +191,7 @@ const ChatPanel = ({
     },
     {
       id: 4,
-      category: "Favorites",
+      category: "",
       profilePic: "",
       name: "Project Discussion",
       isGroup: true,
@@ -207,7 +213,7 @@ const ChatPanel = ({
     },
     {
       id: 6,
-      category: "",
+      category: "Favorites",
       profilePic: "",
       name: "Frontend Team",
       isGroup: true,
@@ -295,7 +301,7 @@ const ChatPanel = ({
     },
     {
       id: 14,
-      category: "Favorites",
+      category: "",
       profilePic: "",
       name: "Vikas Pawar",
       isGroup: false,
@@ -439,7 +445,12 @@ const ChatPanel = ({
     },
   };
 
+<<<<<<< Updated upstream
   const profColors = ["#bfe2ff", "#bfc1ff", "#ffbfe2", "#ffddbf", "#deffbf"];
+=======
+  // const profColors = ["#bfe2ff", "#bfc1ff", "#ffbfe2", "#ffddbf", "#deffbf"];
+
+>>>>>>> Stashed changes
   const listHelpers = {
     createAbbrFromString: (name: string) => {
       if (name.split(" ").length == 1) {
@@ -550,7 +561,7 @@ const ChatPanel = ({
               <SearchIcon fontSize="small" />
             </IconButton>
           </Tooltip>
-          <Tooltip title="New message">
+          {/* <Tooltip title="New message">
             <IconButton
               aria-label="new message"
               sx={{
@@ -566,7 +577,7 @@ const ChatPanel = ({
             >
               <BiSolidEdit fontSize="Large" />
             </IconButton>
-          </Tooltip>
+          </Tooltip> */}
           <Menubar>
             <MenuRoot>
               <MenuTrigger>
@@ -586,34 +597,57 @@ const ChatPanel = ({
               </MenuTrigger>
               <MenuPortal>
                 <MenuPositioner sideOffset={4} alignOffset={-2}>
-                  <MenuPopup>
-                    {chatMoreOptions.map((item, i) => {
-                      if (i !== 0) {
-                        return (
-                          <>
-                            <MenuSeparator key={item.id} />
-                            {item.items.map((childItem) => (
-                              <MenuItem
-                                icon={childItem.icon}
-                                key={childItem.id}
-                              >
-                                {childItem.name}
-                              </MenuItem>
-                            ))}
-                          </>
-                        );
-                      }
-                      return (
-                        <>
-                          {item.items.map((childItem) => (
-                            <MenuItem icon={childItem.icon} key={childItem.id}>
-                              {childItem.name}
-                            </MenuItem>
-                          ))}
-                        </>
-                      );
-                    })}
-                  </MenuPopup>
+                 <MenuPopup>
+  {chatMoreOptions.map((item, i) => {
+    if (i !== 0) {
+      return (
+        <React.Fragment key={item.id}>
+          <MenuSeparator />
+
+          {item.items.map((childItem) => (
+            <MenuItem
+              icon={childItem.icon}
+              key={childItem.id}
+              onClick={() => {
+                if (childItem.name === "Add Meeting") {
+                  setOpenMeeting(true);
+                }
+
+                if (childItem.name === "New group") {
+                  setOpenGroup(true);
+                }
+              }}
+            >
+              {childItem.name}
+            </MenuItem>
+          ))}
+        </React.Fragment>
+      );
+    }
+
+    return (
+      <React.Fragment key={item.id}>
+        {item.items.map((childItem) => (
+          <MenuItem
+            icon={childItem.icon}
+            key={childItem.id}
+            onClick={() => {
+              if (childItem.name === "Add Meeting") {
+                setOpenMeeting(true);
+              }
+
+              if (childItem.name === "New group") {
+                setOpenGroup(true);
+              }
+            }}
+          >
+            {childItem.name}
+          </MenuItem>
+        ))}
+      </React.Fragment>
+    );
+  })}
+</MenuPopup>
                 </MenuPositioner>
               </MenuPortal>
             </MenuRoot>
@@ -812,7 +846,7 @@ const ChatPanel = ({
                     {prop}
                   </Typography>
                 </Box>
-                {list.map((user, userIndex) => {
+                {list.map((user) => {
                   return (
                     <Box
                     key={user.id}
@@ -836,10 +870,7 @@ const ChatPanel = ({
                         alt={user.name}
                         src="/static/images/avatar/1.jpg"
                         sx={{
-                          backgroundColor:
-                            profColors[
-                              Math.floor(userIndex % profColors.length)
-                            ],
+                          bgcolor: profColors[user.id % profColors.length],
                           color: "#454545",
                           fontWeight: "bold",
                           fontSize: "15px",
@@ -949,6 +980,16 @@ const ChatPanel = ({
             );
           })}
       </Stack>
+          <ScheduleMeeting
+         open={openMeeting}
+    onClose={() => setOpenMeeting(false)}
+      employees={userList?.filter((user) => !user.isGroup) ?? []}
+      />
+      <NewGroup
+  open={openNewGroup}
+  onClose={() => setOpenGroup(false)}
+  employees={userList?.filter((user) => !user.isGroup) ?? []}
+/>
     </Box>
   );
 };

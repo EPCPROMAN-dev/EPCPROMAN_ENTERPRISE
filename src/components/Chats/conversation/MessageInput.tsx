@@ -8,6 +8,8 @@ import {
 } from "@mui/material";
 import SendRoundedIcon from "@mui/icons-material/SendRounded";
 import AttachFileRoundedIcon from "@mui/icons-material/AttachFileRounded";
+import EmojiPicker, { type EmojiClickData } from "emoji-picker-react";
+import SentimentSatisfiedAltRoundedIcon from "@mui/icons-material/SentimentSatisfiedAltRounded";
 
 interface MessageInputProps {
   onSend: (text: string) => void;
@@ -15,6 +17,13 @@ interface MessageInputProps {
 
 const MessageInput = ({ onSend }: MessageInputProps) => {
   const [text, setText] = useState("");
+
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false)
+
+  const handleEmojiClick = (emojiData: EmojiClickData) => {
+    setText((prev)=> prev + emojiData.emoji)
+    setShowEmojiPicker(false);
+  }
 
 const fileInputRef = useRef<HTMLInputElement | null>(null)
 
@@ -59,6 +68,19 @@ const fileInputRef = useRef<HTMLInputElement | null>(null)
     event.target.value = "";
   }}
 />
+{showEmojiPicker && (
+  <Box
+    sx={{
+      position: "absolute",
+      bottom: "75px",
+      right: { xs: 16, md: 40 },
+      zIndex: 10,
+    }}
+  >
+    <EmojiPicker onEmojiClick={handleEmojiClick} />
+    
+  </Box>
+)}
       <TextField
         fullWidth
         multiline
@@ -92,11 +114,17 @@ const fileInputRef = useRef<HTMLInputElement | null>(null)
           input: {
             endAdornment: (
               <InputAdornment position="end">
-                <IconButton
+              <IconButton
                  onClick={() => fileInputRef.current?.click()}
                  aria-label="Attach file"
                 >
               <AttachFileRoundedIcon />
+              </IconButton>
+              <IconButton
+             onClick={() => setShowEmojiPicker((prev) => !prev)}
+             aria-label="Select emoji"
+              >
+            <SentimentSatisfiedAltRoundedIcon />
              </IconButton>
                 <IconButton
                   onClick={handleSend}
