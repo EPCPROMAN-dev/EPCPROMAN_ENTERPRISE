@@ -34,7 +34,7 @@ import {
   MenuSeparator,
 } from "../MUIComponents/Menubar/Menubar";
 import type { ChatUser } from "../../types/chat";
-import {profColors} from "../../types/chat";
+// import {profColors} from "../../types/chat";
 import ScheduleMeeting from "./conversation/SheduleMeeting";
 import NewGroup from "./conversation/CreateNewGroup";
 
@@ -445,12 +445,7 @@ const ChatPanel = ({
     },
   };
 
-<<<<<<< Updated upstream
   const profColors = ["#bfe2ff", "#bfc1ff", "#ffbfe2", "#ffddbf", "#deffbf"];
-=======
-  // const profColors = ["#bfe2ff", "#bfc1ff", "#ffbfe2", "#ffddbf", "#deffbf"];
-
->>>>>>> Stashed changes
   const listHelpers = {
     createAbbrFromString: (name: string) => {
       if (name.split(" ").length == 1) {
