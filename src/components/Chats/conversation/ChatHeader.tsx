@@ -3,6 +3,7 @@ import CallOutlinedIcon from "@mui/icons-material/CallOutlined";
 import VideocamOutlinedIcon from "@mui/icons-material/VideocamOutlined";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import type { ChatUser } from "../../../types/chat";
+import {profColors} from "../../../types/chat";
 
 interface ChatHeaderProps {
   user: ChatUser
@@ -21,12 +22,18 @@ const ChatHeader = ({user}: ChatHeaderProps) => {
     >
       {/* User details */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-        <Avatar src={user.profilePic || undefined}>
+        <Avatar src={user.profilePic || undefined} sx={{
+    bgcolor: profColors[user.id % profColors.length],
+    color: "#454545",
+    fontWeight: "bold",
+    fontSize: "15px",
+    border: "1px solid rgba(0, 0, 0, 0.1)",
+  }}>
           {user.name.split(" ").slice(0,2).map((word)=>word[0]).join("").toUpperCase()}
         </Avatar>
 
         <Box>
-          <Typography sx={{ fontSize: 15, fontWeight: 600 }}>
+          <Typography sx={{ fontSize: 15, fontWeight: 600, }}>
             {user.name}
           </Typography>
 

@@ -14,7 +14,7 @@ const MessageList = ({ messages }: MessageListProps) => {
         flex: 1,
         minHeight: 0,
         overflowY: "auto",
-        padding: "1px 35px",
+        padding: "1px 100px",
       }}
     >
       {messages.length === 0 ? (
